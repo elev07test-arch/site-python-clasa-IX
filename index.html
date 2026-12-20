@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python clasa a IX-a | Informatică</title>
+<style>
+:root{--ink:#17243a;--muted:#607089;--blue:#2457c5;--pale:#eef4ff;--line:#dce4ef;--bg:#f7f9fc;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#173b82,#3476d8);color:white;padding:30px 6vw 26px}
+header .tag{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+header h1{margin:.25rem 0;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15}
+header p{max-width:760px;margin:.6rem 0 0;color:#e5edff}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 6vw;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button,.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--pale);color:var(--blue);font-weight:700;cursor:pointer}
+nav button.active,nav button:hover,.btn.primary{background:var(--blue);color:white}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+.panel{display:none}.panel.active{display:block}
+h2{font-size:1.65rem;margin:0 0 14px}h3{margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:0 3px 12px #17243a08}
+.card p{color:var(--muted);margin:.35rem 0}
+.pill{display:inline-block;background:#eaf1ff;color:#214fae;border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:700}
+.lesson{margin:14px 0}
+code,pre{font-family:Consolas,Monaco,monospace}
+pre{background:#101b2e;color:#edf4ff;padding:15px;border-radius:10px;overflow:auto;line-height:1.5}
+.note{background:#fff8df;border-left:4px solid #e6b83f;padding:12px 15px;border-radius:7px;margin:14px 0}
+.muted{color:var(--muted)}.question{padding:16px 0;border-bottom:1px solid var(--line)}
+.question label{display:block;margin:7px 0;cursor:pointer}
+.feedback{font-weight:700;margin-top:8px}.good{color:var(--green)}.bad{color:#b42318}
+input[type=text]{padding:10px;border:1px solid var(--line);border-radius:8px;width:min(100%,360px)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
+a{color:var(--blue)}
+@media(max-width:600px){nav{position:static}nav button{flex:1 1 40%}main{margin:20px auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Informatică · clasa a IX-a</div>
+  <h1>Învață Python pas cu pas</h1>
+  <p>Un spațiu de învățare cu lecții, exemple de cod, teste interactive și materiale de recapitulare.</p>
+</header>
+<nav aria-label="Navigare principală">
+  <button class="active" data-tab="acasa">Acasă</button>
+  <button data-tab="lectii">Lecții</button>
+  <button data-tab="teste">Teste</button>
+  <button data-tab="materiale">Materiale</button>
+  <button data-tab="despre">Despre curs</button>
+</nav>
+<main>
+<section id="acasa" class="panel active">
+  <h2>Bine ai venit!</h2>
+  <p>Acest site te ajută să înțelegi noțiunile de bază ale programării în Python. Parcurge lecțiile în ordine, urmărește exemplele și verifică-ți cunoștințele prin teste.</p>
+  <div class="grid">
+    <article class="card"><span class="pill">Învață</span><h3>Lecții explicate</h3><p>Noțiuni prezentate pe înțelesul elevilor, cu exemple scurte.</p><button class="btn" data-go="lectii">Vezi lecțiile</button></article>
+    <article class="card"><span class="pill">Exersează</span><h3>Teste interactive</h3><p>Răspunde la întrebări și primește feedback imediat.</p><button class="btn" data-go="teste">Începe testul</button></article>
+    <article class="card"><span class="pill">Recapitulează</span><h3>Materiale utile</h3><p>Fișe de recapitulare, exemple și idei de exerciții.</p><button class="btn" data-go="materiale">Deschide materialele</button></article>
+  </div>
+  <div class="note"><strong>Sfat:</strong> Nu memora doar comenzile. Încearcă să explici ce face fiecare instrucțiune și să modifici exemplele.</div>
+</section>
+
+<section id="lectii" class="panel">
+  <h2>Lecții de Python</h2>
+  <p class="muted">Lecțiile de mai jos formează un traseu introductiv. Ordinea și conținutul pot fi adaptate programei și ritmului clasei.</p>
+  <article class="card lesson">
+    <span class="pill">Lecția 1</span><h3>Primul program. Afișarea și comentariile</h3>
+    <p>Funcția <code>print()</code> afișează informații. Comentariile încep cu caracterul <code>#</code> și nu sunt executate.</p>
+<pre># Primul meu program
+print("Salut!")
+print("Învăț Python")</pre>
+    <p><strong>De reținut:</strong> textul se scrie între ghilimele; numele funcției se scrie corect, inclusiv parantezele.</p>
+  </article>
+  <article class="card lesson">
+    <span class="pill">Lecția 2</span><h3>Variabile și tipuri de date</h3>
+    <p>O variabilă este un nume asociat unei valori. În exemplele de început întâlnim numere întregi (<code>int</code>), numere reale (<code>float</code>), texte (<code>str</code>) și valori logice (<code>bool</code>).</p>
+<pre>nume = "Ana"
+varsta = 15
+media = 9.50
+este_elev = True
+print(nume, varsta)</pre>
+  </article>
+  <article class="card lesson">
+    <span class="pill">Lecția 3</span><h3>Citirea datelor. Conversia tipurilor</h3>
+    <p><code>input()</code> citește date de la tastatură și returnează un șir de caractere. Pentru calcule numerice, folosim conversia, de exemplu <code>int()</code> sau <code>float()</code>.</p>
+<pre>nume = input("Cum te numești? ")
+n = int(input("Introdu un număr: "))
+print("Salut,", nume)
+print("Dublul numărului este", 2 * n)</pre>
+    <div class="note">Dacă utilizatorul introduce un text care nu reprezintă un număr întreg, conversia cu <code>int()</code> poate produce <code>ValueError</code>.</div>
+  </article>
+  <article class="card lesson">
+    <span class="pill">Lecția 4</span><h3>Operatori aritmetici și restul împărțirii</h3>
+    <p>Operatori uzuali: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code> (împărțire întreagă), <code>%</code> (restul împărțirii), <code>**</code> (putere).</p>
+<pre>a = 17
+b = 5
+print(a // b)  # 3
+print(a % b)   # 2
+print(2 ** 3)  # 8</pre>
+  </article>
+  <article class="card lesson">
+    <span class="pill">Lecția 5</span><h3>Instrucțiunea condițională if</h3>
+    <p>Instrucțiunea <code>if</code> permite alegerea unei ramuri în funcție de o condiție. Blocul de instrucțiuni este delimitat prin indentare.</p>
+<pre>n = int(input("n = "))
+if n % 2 == 0:
+    print("Număr par")
+else:
+    print("Număr impar")</pre>
+  </article>
+  <article class="card lesson">
+    <span class="pill">Lecția 6</span><h3>Repetiția cu while</h3>
+    <p>Bucla <code>while</code> repetă un bloc cât timp condiția este adevărată. Este important ca, atunci când este necesar, variabilele din condiție să fie actualizate pentru a evita o buclă infinită.</p>
+<pre>n = 5
+while n > 0:
+    print(n)
+    n = n - 1
+print("Start!")</pre>
+  </article>
+</section>
+
+<section id="teste" class="panel">
+  <h2>Test de verificare</h2>
+  <p class="muted">Alege un singur răspuns pentru fiecare întrebare, apoi apasă „Verifică răspunsurile”.</p>
+  <form id="quiz">
+    <div class="question"><strong>1. Ce afișează instrucțiunea <code>print(2 + 3)</code>?</strong>
+      <label><input type="radio" name="q1" value="a"> 23</label>
+      <label><input type="radio" name="q1" value="b"> 5</label>
+      <label><input type="radio" name="q1" value="c"> 2 + 3</label>
+      <div class="feedback" id="f1"></div>
+    </div>
+    <div class="question"><strong>2. Ce tip de date are valoarea <code>"Python"</code>?</strong>
+      <label><input type="radio" name="q2" value="a"> int</label>
+      <label><input type="radio" name="q2" value="b"> bool</label>
+      <label><input type="radio" name="q2" value="c"> str</label>
+      <div class="feedback" id="f2"></div>
+    </div>
+    <div class="question"><strong>3. Ce valoare are expresia <code>17 % 5</code>?</strong>
+      <label><input type="radio" name="q3" value="a"> 2</label>
+      <label><input type="radio" name="q3" value="b"> 3</label>
+      <label><input type="radio" name="q3" value="c"> 3.4</label>
+      <div class="feedback" id="f3"></div>
+    </div>
+    <div class="question"><strong>4. Ce condiție verifică dacă <code>n</code> este impar?</strong>
+      <label><input type="radio" name="q4" value="a"> <code>n % 2 == 0</code></label>
+      <label><input type="radio" name="q4" value="b"> <code>n / 2 == 1</code></label>
+      <label><input type="radio" name="q4" value="c"> <code>n % 2 != 0</code></label>
+      <div class="feedback" id="f4"></div>
+    </div>
+    <div class="question"><strong>5. Ce simbol trebuie pus la finalul liniei <code>while n &gt; 0</code>?</strong>
+      <label><input type="radio" name="q5" value="a"> virgulă</label>
+      <label><input type="radio" name="q5" value="b"> două puncte <code>:</code></label>
+      <label><input type="radio" name="q5" value="c"> punct și virgulă</label>
+      <div class="feedback" id="f5"></div>
+    </div>
+    <button class="btn primary" type="submit">Verifică răspunsurile</button>
+    <button class="btn" type="reset" id="reset">Reia testul</button>
+    <p id="score" aria-live="polite"></p>
+  </form>
+</section>
+
+<section id="materiale" class="panel">
+  <h2>Materiale pentru recapitulare</h2>
+  <div class="grid">
+    <article class="card"><h3>Fișă: comenzi de bază</h3><p><code>print()</code> – afișare; <code>input()</code> – citire; <code>int()</code> – conversie la întreg; <code>float()</code> – conversie la real.</p></article>
+    <article class="card"><h3>Fișă: operatori</h3><p><code>+ - * / // % **</code> – operații aritmetice; <code>== != &lt; &gt; &lt;= &gt;=</code> – comparații.</p></article>
+    <article class="card"><h3>Fișă: erori frecvente</h3><p><strong>SyntaxError</strong> – regulă de scriere încălcată; <strong>NameError</strong> – nume nedefinit; <strong>ValueError</strong> – valoare nepotrivită; <strong>ZeroDivisionError</strong> – împărțire la zero.</p></article>
+    <article class="card"><h3>Idei de exerciții</h3><p>1. Citește două numere și afișează suma. 2. Verifică dacă un număr este par. 3. Afișează numerele de la 1 la n folosind <code>while</code>.</p></article>
+  </div>
+  <div class="note">Acestea sunt materiale introductive create ca punct de plecare. Pot fi completate cu fișe PDF, teme, bareme și exerciții diferențiate.</div>
+</section>
+
+<section id="despre" class="panel">
+  <h2>Despre acest curs</h2>
+  <div class="card">
+    <p><strong>Disciplina:</strong> Informatică</p>
+    <p><strong>Nivel:</strong> clasa a IX-a</p>
+    <p><strong>Limbaj:</strong> Python</p>
+    <p><strong>Scop:</strong> formarea deprinderilor de citire, înțelegere, scriere și testare a unor programe simple.</p>
+    <p><strong>Recomandare:</strong> parcurge lecțiile, rulează exemplele într-un mediu Python și rezolvă testul după recapitulare.</p>
+  </div>
+</section>
+</main>
+<footer>Resursă educațională introductivă · Informatică – Python · Clasa a IX-a</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button[data-tab]')];
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+const correct={q1:'b',q2:'c',q3:'a',q4:'c',q5:'b'};
+const explanations={
+q1:'Corect: operatorul + adună cele două numere.',
+q2:'Corect: textul dintre ghilimele are tipul str.',
+q3:'Corect: 17 împărțit la 5 lasă restul 2.',
+q4:'Corect: un număr impar are restul 1 la împărțirea la 2.',
+q5:'Corect: antetul buclei while se încheie cu două puncte.'
+};
+document.getElementById('quiz').addEventListener('submit',e=>{
+ e.preventDefault();let score=0;
+ Object.keys(correct).forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name="${q}"]:checked`);
+  const box=document.getElementById('f'+(i+1));
+  if(chosen&&chosen.value===correct[q]){score++;box.textContent=explanations[q];box.className='feedback good';}
+  else{box.textContent='Răspuns corect: '+correct[q].toUpperCase()+'. '+explanations[q];box.className='feedback bad';}
+ });
+ document.getElementById('score').textContent=`Rezultat: ${score} din 5 răspunsuri corecte.`;
+});
+document.getElementById('quiz').addEventListener('reset',()=>{
+ setTimeout(()=>{document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback';});document.getElementById('score').textContent='';},0);
+});
+</script>
+</body>
+</html>
